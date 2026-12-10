@@ -35,8 +35,9 @@ class Library {
 
   Map<String, int> get booksByAuthor => books.fold<Map<String, int>>(
     {},
-    (counts, book) => counts
-      ..update(book.author.name, (count) => count + 1, ifAbsent: () => 1),
+    (counts, book) =>
+        counts
+          ..update(book.author.name, (count) => count + 1, ifAbsent: () => 1),
   );
 
   Set<String> get authorNames => books.map((book) => book.author.name).toSet();
